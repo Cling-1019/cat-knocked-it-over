@@ -1,10 +1,20 @@
+"""The cat's excuse for knocking it over, told in the cat's voice."""
+
 import os
+from pathlib import Path
 
-# The cat was testing gravity; the mug failed. One line, at most 280 characters.
-LINE = "I didn't knock it over, I promoted it to the floor — gravity signed the paperwork, I merely witnessed the ceremony."
+EXCUSE = (
+    "I didn't knock it over, I promoted it to the floor — gravity "
+    "signed the paperwork, I merely witnessed the ceremony."
+)
 
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
-print(LINE)
+
+def main() -> None:
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
+    print(EXCUSE)
+
+
+if __name__ == "__main__":
+    main()
